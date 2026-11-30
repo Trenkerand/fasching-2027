@@ -1,0 +1,14 @@
+# Fasching 2027 – Version 6
+
+## Update
+1. Bestehende SQLite-Datenbank sichern (inklusive WAL oder konsistentes SQLite-Backup).
+2. Dateien in dasselbe GitHub-Repository hochladen. Bestehenden Render-Dienst und Persistent Disk behalten. DATA_DIR unverändert lassen.
+3. Deploy abwarten und Logs prüfen. Neue Statusspalten werden beim Start ergänzt; vorhandene Zahlungen bleiben erhalten. Frühere erfolgreich versandte Anmeldebestätigungen werden als bestätigt übernommen.
+4. Testanmeldung durchführen. Die Website speichert direkt in SQLite, ohne SMTP. Es werden auch keine automatischen internen Anmeldemails mehr verschickt.
+5. Im Veranstalterbereich Prüfen wählen, Namen öffnen, Teilnahme bestätigen anklicken. Im E-Mail-Programm absenden und danach Teilnahme bestätigt anhaken. Zahlung bestätigen funktioniert ebenso; Bezahlt anhaken färbt die Zeile grün.
+6. Das Standard-E-Mail-Programm muss eingerichtet sein. Die Website kann nicht erkennen, ob eine Mail tatsächlich abgesendet wurde.
+
+## Neue Installation
+GitHub-Repository mit allen Dateien erstellen, auf Render als Blueprint verbinden. Persistent Disk und DATA_DIR laut render.yaml verwenden. DASHBOARD_PASSWORD und SESSION_SECRET sicher setzen. GMX_EMAIL und GMX_APP_PASSWORD sind nur für IMAP-Nachrichtenabruf erforderlich. IMAP bei GMX aktivieren. Kein SMTP nötig.
+
+80 Plätze je Umzug; doppelte Namen pro Umzug werden abgelehnt. Nachrichtenabruf weiterhin automatisch und manuell. Externe E-Mails werden heuristisch erkannt; unklare Fälle kontrollieren. Live-Betrieb und Migration vor produktiver Nutzung testen.
